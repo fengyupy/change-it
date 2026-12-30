@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070711">
+  <title>星签 · 标签小程序前端原型</title>
+  <link rel="icon" href="assets/void-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 13 13 20a2 2 0 0 1-2.8 0L4 13.8V4h9.8l6.2 6.2a2 2 0 0 1 0 2.8Z"/><circle cx="8.5" cy="8.5" r="1.2"/></symbol>
+    <symbol id="i-tags" viewBox="0 0 24 24"><path d="m13.5 5.5 5 5-8 8H5v-5.5l8-8Z"/><path d="m16 3 5 5-3 3M8 8l5 5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8.5 11h5"/></symbol>
+  </svg>
+
+  <div class="stage">
+    <div class="caption"><strong>星签</strong><span>TAG MINI PROGRAM · LOCAL PROTOTYPE</span></div>
+
+    <div class="device" data-od-id="device">
+      <span class="btn-rail left-1" aria-hidden="true"></span>
+      <span class="btn-rail left-2" aria-hidden="true"></span>
+      <span class="btn-rail left-3" aria-hidden="true"></span>
+      <span class="btn-rail right-1" aria-hidden="true"></span>
+      <span class="island" aria-hidden="true"></span>
+
+      <div class="screen">
+        <div class="statusbar" aria-hidden="true">
+          <span class="num">9:41</span>
+          <span class="status-icons">
+            <svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".6"/><rect x="4" y="5" width="3" height="6" rx=".6"/><rect x="8" y="3" width="3" height="8" rx=".6"/><rect x="12" y="0" width="3" height="11" rx=".6"/></svg>
+            <svg viewBox="0 0 17 11"><path d="M8.5 1.5C5.5 1.5 2.7 2.6.5 4.6L2 6.1C3.8 4.5 6.1 3.6 8.5 3.6c2.4 0 4.7.9 6.5 2.5l1.5-1.5c-2.2-2-5-3.1-8-3.1ZM3.5 7.6 5 9.1c1-.9 2.2-1.4 3.5-1.4 1.3 0 2.5.5 3.5 1.4l1.5-1.5c-1.4-1.3-3.1-2-5-2-1.9 0-3.6.7-5 2ZM6.5 10.6l2 2 2-2c-.5-.5-1.2-.8-2-.8s-1.5.3-2 .8Z"/></svg>
+            <svg class="battery" viewBox="0 0 25 11"><rect x=".5" y=".5" width="21" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="22" y="3.5" width="1.5" height="4" rx=".4" fill="currentColor" fill-opacity=".45"/><rect x="2" y="2" width="18" height="7" rx="1.4"/></svg>
+          </span>
+        </div>
+
+        <header class="app-header" data-app-background data-od-id="header">
+          <div class="brand">
+            <img src="assets/void-mark.svg" alt="" width="38" height="38">
+            <div><strong>星签</strong><span>LABEL ORGANIZER</span></div>
+          </div>
+          <button class="icon-button add-button" id="addLabelButton" type="button" aria-label="新建标签" data-od-id="create-action">
+            <svg><use href="#i-plus"/></svg>
+          </button>
+        </header>
+
+        <main class="content" id="mainContent" data-app-background data-od-id="content">
+          <section id="labelsView" data-od-id="labels-view">
+            <div class="intro">
+              <p class="eyebrow">MY COLLECTION</p>
+              <h1>我的标签</h1>
+              <p>让每一条信息，都有清晰的位置。</p>
+            </div>
+
+            <section class="summary" aria-label="标签概览" data-od-id="summary">
+              <span class="summary-orbit" aria-hidden="true"></span>
+              <div><strong class="num" id="labelTotal">0</strong><span>全部标签</span></div>
+              <div><strong class="num" id="groupTotal">0</strong><span>标签分组</span></div>
+              <div><strong class="num" id="usageTotal">0</strong><span>累计使用</span></div>
+            </section>
+
+            <div class="search-box" data-od-id="search">
+              <svg aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="searchInput" type="search" placeholder="搜索标签名称或分组" autocomplete="off" aria-label="搜索标签名称或分组">
+              <button id="clearSearchButton" class="clear-search" type="button" aria-label="清空搜索" hidden><svg><use href="#i-close"/></svg></button>
+            </div>
+
+            <div class="filters" id="filters" aria-label="按分组筛选" data-od-id="filters"></div>
+
+            <div class="list-heading">
+              <h2 id="listTitle">全部标签</h2>
+              <span id="resultCount" class="num" role="status" aria-live="polite"></span>
+            </div>
+            <div class="label-list" id="labelList" data-od-id="label-list"></div>
+
+            <section class="empty-state" id="emptyState" hidden data-od-id="empty-state">
+              <span class="empty-icon"><svg><use href="#i-empty"/></svg></span>
+              <h2 id="emptyTitle">没有找到相关标签</h2>
+              <p id="emptyDescription">换个关键词，或清除当前筛选。</p>
+              <button class="button secondary" id="emptyAction" type="button">清除筛选</button>
+            </section>
+            <p class="demo-note">本地演示 · 修改在刷新后重置</p>
+          </section>
+
+          <section id="groupsView" hidden data-od-id="groups-view">
+            <div class="intro">
+              <p class="eyebrow">ORGANIZED BY SCENE</p>
+              <h1>标签分组</h1>
+              <p>按使用场景，快速找到需要的标签。</p>
+            </div>
+            <div class="group-list" id="groupList" data-od-id="group-list"></div>
+            <p class="demo-note">选择分组可查看其中的全部标签</p>
+          </section>
+        </main>
+
+        <nav class="tabbar" aria-label="主导航" data-app-background data-od-id="tabbar">
+          <button class="tab active" type="button" data-tab="labels" aria-current="page">
+            <svg><use href="#i-tags"/></svg><span>标签</span>
+          </button>
+          <button class="tab" type="button" data-tab="groups">
+            <svg><use href="#i-folder"/></svg><span>分组</span>
+          </button>
+        </nav>
+
+        <div class="backdrop" id="sheetBackdrop" hidden>
+          <section class="sheet" id="editorSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" data-od-id="editor-dialog">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-header">
+              <div><h2 id="sheetTitle">新建标签</h2><p id="sheetDescription">创建一个可复用的信息分类。</p></div>
+              <button class="icon-button" id="closeEditorButton" type="button" aria-label="关闭编辑弹层"><svg><use href="#i-close"/></svg></button>
+            </div>
+            <form id="labelForm" novalidate>
+              <div class="field">
+                <div class="field-label"><label for="labelName">标签名称</label><span class="num" id="nameCounter">0/12</span></div>
+                <input id="labelName" name="labelName" type="text" maxlength="12" placeholder="例如：产品需求" autocomplete="off" aria-describedby="nameHint nameError" required>
+                <p class="field-hint" id="nameHint">2–12 个字符更便于识别，名称不可重复。</p>
+                <p class="field-error" id="nameError" role="alert" hidden></p>
+              </div>
+
+              <div class="label-preview" aria-live="polite">
+                <span>样式预览</span>
+                <div class="preview-tag" id="previewTag"><svg><use href="#i-tag"/></svg><strong id="previewName">新标签</strong></div>
+              </div>
+
+              <fieldset class="field">
+                <legend>所属分组</legend>
+                <div class="group-options">
+                  <label><input type="radio" name="labelGroup" value="工作" checked><span>工作</span></label>
+                  <label><input type="radio" name="labelGroup" value="生活"><span>生活</span></label>
+                  <label><input type="radio" name="labelGroup" value="学习"><span>学习</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field color-field">
+                <legend>标签颜色</legend>
+                <div class="color-options">
+                  <label title="星紫"><input type="radio" name="labelColor" value="#c084fc" checked><span style="--swatch:#c084fc"><svg><use href="#i-check"/></svg></span></label>
+                  <label title="深蓝"><input type="radio" name="labelColor" value="#60a5fa"><span style="--swatch:#60a5fa"><svg><use href="#i-check"/></svg></span></label>
+                  <label title="青绿"><input type="radio" name="labelColor" value="#34d399"><span style="--swatch:#34d399"><svg><use href="#i-check"/></svg></span></label>
+                  <label title="暖橙"><input type="radio" name="labelColor" value="#fb923c"><span style="--swatch:#fb923c"><svg><use href="#i-check"/></svg></span></label>
+                  <label title="玫红"><input type="radio" name="labelColor" value="#f472b6"><span style="--swatch:#f472b6"><svg><use href="#i-check"/></svg></span></label>
+                  <label title="明黄"><input type="radio" name="labelColor" value="#facc15"><span style="--swatch:#facc15"><svg><use href="#i-check"/></svg></span></label>
+                </div>
+              </fieldset>
+
+              <div class="form-actions">
+                <button class="button secondary" id="cancelEditorButton" type="button">取消</button>
+                <button class="button primary" id="saveLabelButton" type="submit">保存标签</button>
+              </div>
+              <button class="delete-button" id="deleteLabelButton" type="button" hidden><svg><use href="#i-trash"/></svg>删除标签</button>
+            </form>
+          </section>
+        </div>
+
+        <div class="backdrop confirm-backdrop" id="confirmBackdrop" hidden>
+          <section class="confirm-dialog" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDescription" data-od-id="delete-dialog">
+            <span class="danger-icon"><svg><use href="#i-trash"/></svg></span>
+            <h2 id="confirmTitle">删除这个标签？</h2>
+            <p id="confirmDescription"></p>
+            <div class="confirm-actions">
+              <button class="button secondary" id="cancelDeleteButton" type="button">取消</button>
+              <button class="button danger" id="confirmDeleteButton" type="button">确认删除</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden><svg><use href="#i-check"/></svg><span id="toastMessage"></span></div>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
