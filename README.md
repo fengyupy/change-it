@@ -20,6 +20,16 @@ python3 -m http.server 8000
 - 原生对话框、键盘焦点样式、语义化状态和减少动态效果适配。
 - 勾选“记住账号”后仅保存账号到浏览器 `localStorage`，不保存密码。
 
+## E2E / UI 回归
+
+浏览器回归使用 Playwright，覆盖桌面、移动和兼容性场景：
+
+```sh
+npm run test:e2e
+```
+
+该命令会启动本地静态服务并依次执行 Chromium、Firefox 和 WebKit/Safari 用例，生成 `e2e-report/`。运行前请确保已安装 Playwright 浏览器。
+
 ## 单元测试
 
 测试使用 Node.js 内置 `node:test`，不需要安装依赖或启动后端。需要 Node.js 22 或更高版本。
