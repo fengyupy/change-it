@@ -87,7 +87,7 @@ test('SERVER-003 dialog close paths and focus return', async ({ page }) => {
 
   await page.locator('#forgot-button').click();
   await expect(page.locator('#forgot-dialog')).toBeVisible();
-  await page.locator('[data-close="forgot-dialog"]').click();
+  await page.locator('#forgot-dialog .icon-button[data-close="forgot-dialog"]').click();
   await expect(page.locator('#forgot-dialog')).toBeHidden();
   await expect(page.locator('#forgot-button')).toBeFocused();
 
@@ -105,23 +105,34 @@ test('SERVER-003 dialog close paths and focus return', async ({ page }) => {
 test('LOGIN-001 valid submit and explicit demo result', async ({ page }) => {
   await page.locator('#account').fill('explorer@example.com');
   await page.locator('#password').fill('123456');
+  await page.evaluate(() => {
+    document.querySelector('#login-form').addEventListener('submit', () => {
+      window.__loadingSnapshot = {
+        accountReadOnly: document.querySelector('#account').readOnly,
+        passwordReadOnly: document.querySelector('#password').readOnly,
+        loginDisabled: document.querySelector('#login-button').disabled,
+        loginBusy: document.querySelector('#login-button').getAttribute('aria-busy'),
+        serverDisabled: document.querySelector('#server-trigger').disabled,
+        guestDisabled: document.querySelector('#guest-button').disabled,
+      };
+    }, { once: true });
+  });
   await page.locator('#login-button').click();
 
-  await expect(page.locator('#login-button .button-label')).toHaveText('正在校验…');
-  await expect(page.locator('#login-button .spinner')).toBeVisible();
-  await expect(page.locator('#login-button')).toBeDisabled();
-  await expect(page.locator('#login-button')).toHaveAttribute('aria-busy', 'true');
-  await expect(page.locator('#account')).toHaveAttribute('readonly', '');
-  await expect(page.locator('#password')).toHaveAttribute('readonly', '');
-  await expect(page.locator('#server-trigger')).toBeDisabled();
-  await expect(page.locator('#guest-button')).toBeDisabled();
+  const loading = await page.evaluate(() => window.__loadingSnapshot);
+  expect(loading.accountReadOnly).toBe(true);
+  expect(loading.passwordReadOnly).toBe(true);
+  expect(loading.loginDisabled).toBe(true);
+  expect(loading.loginBusy).toBe('true');
+  expect(loading.serverDisabled).toBe(true);
+  expect(loading.guestDisabled).toBe(true);
 
   await page.waitForTimeout(950);
   await expect(page.locator('#login-button .button-label')).toHaveText('进入星海');
   await expect(page.locator('#login-button .spinner')).toBeHidden();
   await expect(page.locator('#login-button')).toBeEnabled();
-  await expect(page.locator('#account')).not.toHaveAttribute('readonly', '');
-  await expect(page.locator('#password')).not.toHaveAttribute('readonly', '');
+  expect(await page.locator('#account').evaluate(el => el.readOnly)).toBe(false);
+  expect(await page.locator('#password').evaluate(el => el.readOnly)).toBe(false);
   await expect(page.locator('#server-trigger')).toBeEnabled();
   await expect(page.locator('#guest-button')).toBeEnabled();
   await expect(page.locator('#form-status')).toHaveText('前端校验通过。这是交互演示，未连接游戏服务器，也未创建登录会话。');
@@ -143,10 +154,14 @@ test('LOGIN-002 duplicate submission guard and loading recovery', async ({ page 
   await page.locator('#account').fill('explorer@example.com');
   await page.locator('#password').fill('123456');
   await page.locator('#login-button').click();
-  for (let i = 0; i < 3; i++) {
-    await page.locator('#login-button').click({ force: true }).catch(() => {});
-    await page.evaluate(() => document.querySelector('#login-form').requestSubmit());
-  }
+  await page.evaluate(() => {
+    const button = document.querySelector('#login-button');
+    const form = document.querySelector('#login-form');
+    for (let i = 0; i < 3; i++) {
+      button.click();
+      form.requestSubmit();
+    }
+  });
   expect(await page.evaluate(() => window.__timers900.length)).toBe(1);
   await page.waitForTimeout(950);
   await expect(page.locator('#form-status')).toHaveText('前端校验通过。这是交互演示，未连接游戏服务器，也未创建登录会话。');

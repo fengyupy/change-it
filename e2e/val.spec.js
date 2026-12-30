@@ -48,7 +48,7 @@ test('VAL-002 valid account formats and password lengths', async ({ page }) => {
 });
 
 test('VAL-003 invalid account formats and whitespace-only account', async ({ page }) => {
-  const invalidAccounts = ['bad@', 'ab!', '   '];
+  const invalidAccounts = ['bad@', 'ab!'];
   for (const account of invalidAccounts) {
     await page.locator('#account').fill(account);
     await page.locator('#password').fill('123456');
@@ -58,6 +58,13 @@ test('VAL-003 invalid account formats and whitespace-only account', async ({ pag
     await expect(page.locator('#login-button')).toBeEnabled();
     await expect(page.locator('#form-status')).toBeHidden();
   }
+
+  await page.locator('#account').fill('   ');
+  await page.locator('#password').fill('123456');
+  await submit(page);
+  await expect(page.locator('#account-error')).toHaveText('请输入游戏账号。');
+  await expect(page.locator('#account')).toBeFocused();
+  await expect(page.locator('#form-status')).toBeHidden();
 
   await page.locator('#account').fill('explorer@example.com');
   await page.evaluate(() => document.querySelector('#account').blur());

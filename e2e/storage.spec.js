@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 test('REM-001 remember account and restore after refresh', async ({ page }) => {
   await page.locator('#account').fill('  explorer@example.com  ');
   await page.locator('#password').fill('123456');
-  await page.locator('#remember').check();
+  await page.locator('label[for="remember"]').click();
   await page.locator('#login-button').click();
   await page.waitForTimeout(950);
   const saved = await page.evaluate(() => ({
@@ -22,7 +22,7 @@ test('REM-001 remember account and restore after refresh', async ({ page }) => {
   expect(saved.keys).toEqual(['echoes-demo-account']);
   expect(saved.value).toBe('explorer@example.com');
 
-  await page.reload();
+  await page.goto('/');
   await expect(page.locator('#account')).toHaveValue('explorer@example.com');
   await expect(page.locator('#remember')).toBeChecked();
   await expect(page.locator('#password')).toHaveValue('');
@@ -35,7 +35,7 @@ test('REM-002 do not remember account', async ({ page }) => {
   await page.waitForTimeout(950);
   expect(await page.evaluate(() => localStorage.getItem('echoes-demo-account'))).toBeNull();
 
-  await page.reload();
+  await page.goto('/');
   await expect(page.locator('#account')).toHaveValue('');
   await expect(page.locator('#remember')).not.toBeChecked();
   await expect(page.locator('#password')).toHaveValue('');
@@ -44,15 +44,15 @@ test('REM-002 do not remember account', async ({ page }) => {
 test('REM-003 unchecking remember clears immediately', async ({ page }) => {
   await page.locator('#account').fill('explorer@example.com');
   await page.locator('#password').fill('123456');
-  await page.locator('#remember').check();
+  await page.locator('label[for="remember"]').click();
   await page.locator('#login-button').click();
   await page.waitForTimeout(950);
   await page.reload();
   await expect(page.locator('#remember')).toBeChecked();
 
-  await page.locator('#remember').uncheck();
+  await page.locator('label[for="remember"]').click();
   expect(await page.evaluate(() => localStorage.getItem('echoes-demo-account'))).toBeNull();
-  await page.reload();
+  await page.goto('/');
   await expect(page.locator('#account')).toHaveValue('');
   await expect(page.locator('#remember')).not.toBeChecked();
 });
@@ -77,12 +77,12 @@ test('REM-004 storage unavailable fallback', async ({ page }) => {
 
   await page.locator('#account').fill('explorer@example.com');
   await page.locator('#password').fill('123456');
-  await page.locator('#remember').check();
+  await page.locator('label[for="remember"]').click();
   await page.locator('#login-button').click();
   await expect(page.locator('#toast')).toContainText('当前浏览器限制了本地存储；本次演示仍可继续。');
   await page.waitForTimeout(950);
   await expect(page.locator('#form-status')).toContainText('前端校验通过');
-  await page.locator('#remember').uncheck();
+  await page.locator('label[for="remember"]').click();
   await page.waitForTimeout(100);
   expect(errors).toEqual([]);
 });

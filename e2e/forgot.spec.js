@@ -16,7 +16,7 @@ test('FORGOT-001 recovery prefill and cancel', async ({ page }) => {
   await expect(page.locator('#recovery-account')).toHaveValue('explorer@example.com');
   await expect(page.locator('#recovery-account')).toBeFocused();
 
-  await page.locator('[data-close="forgot-dialog"]').click();
+  await page.getByRole('button', { name: '取消' }).click();
   await expect(page.locator('#forgot-dialog')).toBeHidden();
   await expect(page.locator('#account')).toHaveValue('explorer@example.com');
 
@@ -24,7 +24,7 @@ test('FORGOT-001 recovery prefill and cancel', async ({ page }) => {
   await page.locator('#recovery-account').fill('bad@');
   await page.locator('#forgot-form button[type="submit"]').click();
   await expect(page.locator('#recovery-error')).toBeVisible();
-  await page.locator('[data-close="forgot-dialog"]').click();
+  await page.getByRole('button', { name: '取消' }).click();
 
   await page.locator('#forgot-button').click();
   await expect(page.locator('#recovery-error')).toBeHidden();

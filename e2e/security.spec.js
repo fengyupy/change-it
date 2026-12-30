@@ -22,7 +22,7 @@ test('SEC-001 no business network requests or credential leakage', async ({ page
 
   await page.locator('#account').fill('explorer@example.com');
   await page.locator('#password').fill('Qq123456');
-  await page.locator('#remember').check();
+  await page.locator('label[for="remember"]').click();
   await page.locator('#login-button').click();
   await page.waitForTimeout(950);
 
@@ -50,7 +50,7 @@ test('SEC-002 password and sensitive data are not persisted', async ({ page }) =
   const password = 'Qq123456';
   await page.locator('#account').fill('explorer@example.com');
   await page.locator('#password').fill(password);
-  await page.locator('#remember').check();
+  await page.locator('label[for="remember"]').click();
   await page.locator('#login-button').click();
   await page.waitForTimeout(950);
 
@@ -76,7 +76,7 @@ test('SEC-002 password and sensitive data are not persisted', async ({ page }) =
 });
 
 test('SEC-003 injection-like input is rejected and not executed', async ({ page }) => {
-  await page.addInitScript(() => {
+  await page.evaluate(() => {
     window.__alerts = [];
     window.alert = message => { window.__alerts.push(String(message)); };
   });
@@ -91,7 +91,7 @@ test('SEC-003 injection-like input is rejected and not executed', async ({ page 
   await page.locator('#recovery-account').fill(sample);
   await page.locator('#forgot-form button[type="submit"]').click();
   await expect(page.locator('#recovery-error')).toBeVisible();
-  await page.locator('[data-close="forgot-dialog"]').click();
+  await page.locator('#forgot-dialog .icon-button[data-close="forgot-dialog"]').click();
 
   const result = await page.evaluate(value => ({
     injected: document.querySelectorAll(`img[src="x"]`).length,

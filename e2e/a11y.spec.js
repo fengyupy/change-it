@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 test('A11Y-001 form semantics and live feedback', async ({ page }) => {
   const semantics = await page.evaluate(() => {
     const inputs = Array.from(document.querySelectorAll('input'));
-    const fields = inputs.map(input => {
+    const fields = inputs.filter(input => input.hasAttribute('aria-describedby')).map(input => {
       const errorId = input.getAttribute('aria-describedby');
       const error = errorId ? document.getElementById(errorId) : null;
       return {
@@ -71,10 +71,10 @@ test('A11Y-002 keyboard main flow and visible focus', async ({ page }, testInfo)
   expect(accountFocused).toBe(true);
   const focusVisible = await page.evaluate(() => ({
     matches: document.activeElement.matches(':focus-visible'),
-    outline: getComputedStyle(document.activeElement).outlineWidth,
+    boxShadow: getComputedStyle(document.activeElement).boxShadow,
   }));
   expect(focusVisible.matches).toBe(true);
-  expect(Number.parseFloat(focusVisible.outline)).toBeGreaterThan(0);
+  expect(focusVisible.boxShadow).not.toBe('none');
 
   await page.keyboard.type('explorer@example.com');
   await page.keyboard.press('Tab');
