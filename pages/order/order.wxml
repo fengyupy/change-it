@@ -1,0 +1,118 @@
+<view class="order-page">
+  <view
+    class="order-nav"
+    style="padding-top: {{statusBarHeight}}px; height: {{statusBarHeight + navigationBarHeight}}px;"
+  >
+    <view class="order-nav-inner" style="height: {{navigationBarHeight}}px;">
+      <button class="nav-back" bindtap="goBack" aria-label="返回">‹</button>
+      <view class="nav-title">{{submitted ? '下单成功' : '确认订单'}}</view>
+      <view class="nav-back-placeholder"></view>
+    </view>
+  </view>
+  <view style="height: {{statusBarHeight + navigationBarHeight}}px;"></view>
+
+  <view wx:if="{{submitted}}" class="success-page">
+    <view class="success-illustration">
+      <view class="success-ring success-ring-outer"></view>
+      <view class="success-ring success-ring-inner"></view>
+      <view class="success-check">✓</view>
+    </view>
+    <view class="success-title">订单已提交</view>
+    <view class="success-subtitle">
+      <view>厨房已经收到你的美味清单</view>
+      <view>请稍作等待，热腾腾的餐点马上就来</view>
+    </view>
+    <view class="success-card">
+      <view class="success-row"><text>订单编号</text><text>{{orderNumber}}</text></view>
+      <view class="success-row"><text>就餐门店</text><text>万象天地店</text></view>
+      <view class="success-row"><text>桌号</text><text>A08</text></view>
+      <view class="success-row"><text>预计等待</text><text class="highlight">15–20 分钟</text></view>
+    </view>
+    <button class="success-button" bindtap="returnToMenu">返回菜单</button>
+    <view class="success-tip">如需帮助，请联系店内工作人员</view>
+  </view>
+
+  <view wx:elif="{{items.length === 0}}" class="order-empty">
+    <view class="order-empty-icon">餐</view>
+    <view class="order-empty-title">还没有待结算的菜品</view>
+    <view class="order-empty-description">返回菜单，挑选今天的美味吧</view>
+    <button class="success-button" bindtap="goBack">去挑选菜品</button>
+  </view>
+
+  <view wx:else class="order-content">
+    <view class="dining-card">
+      <view class="dining-topline">
+        <view class="dining-type"><text>堂食</text></view>
+        <view class="dining-status">已为你预留 A08 桌</view>
+      </view>
+      <view class="dining-store">食光餐厅 · 万象天地店</view>
+      <view class="dining-address">南山区万象天地 L3 层 318 号</view>
+      <view class="dining-meta">
+        <view><text class="meta-icon">♧</text> 到店后请按桌号入座</view>
+        <view class="dining-number">A08</view>
+      </view>
+    </view>
+
+    <view class="order-card">
+      <view class="card-heading">
+        <view class="card-title">菜品清单</view>
+        <view class="card-caption">共 {{count}} 件</view>
+      </view>
+      <view wx:for="{{items}}" wx:key="id" class="order-item">
+        <image class="order-item-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="order-item-copy">
+          <view class="order-item-name">{{item.name}}</view>
+          <view class="order-item-unit">标准份 · 现点现做</view>
+          <view class="order-item-price">¥{{item.priceText}}</view>
+        </view>
+        <view class="order-item-right">
+          <view class="order-item-quantity">×{{item.quantity}}</view>
+          <view class="order-item-total">¥{{item.lineTotal}}</view>
+        </view>
+      </view>
+      <view class="price-row"><text>商品合计</text><text>¥{{totalPrice}}</text></view>
+      <view class="price-row"><text>餐位服务费</text><text class="free-text">免费</text></view>
+      <view class="order-total-row">
+        <text>合计</text>
+        <view><text class="order-total-currency">¥</text><text class="order-total">{{totalPrice}}</text></view>
+      </view>
+    </view>
+
+    <view class="order-card remark-card">
+      <view class="card-heading">
+        <view class="card-title">口味备注</view>
+        <view class="card-caption">选填</view>
+      </view>
+      <view class="quick-remarks">
+        <button
+          wx:for="{{quickRemarks}}"
+          wx:key="label"
+          class="quick-remark {{item.selected ? 'quick-remark-active' : ''}}"
+          data-index="{{index}}"
+          bindtap="toggleQuickRemark"
+        >{{item.selected ? '✓ ' : ''}}{{item.label}}</button>
+      </view>
+      <textarea
+        class="remark-input"
+        value="{{remark}}"
+        maxlength="50"
+        placeholder="还有其他口味要求？写在这里吧"
+        placeholder-class="remark-placeholder"
+        bindinput="handleRemarkInput"
+        auto-height
+      />
+      <view class="remark-count">{{remark.length}}/50</view>
+    </view>
+
+    <view class="order-notice"><text>安心提示</text> 菜品均为现点现做，特殊需求请提前备注</view>
+    <view class="order-bottom-spacer"></view>
+  </view>
+
+  <view wx:if="{{items.length && !submitted}}" class="submit-bar">
+    <view class="submit-total-copy">
+      <view class="submit-total-label">共 {{count}} 件，合计</view>
+      <view class="submit-total"><text>¥</text>{{totalPrice}}</view>
+    </view>
+    <button class="submit-button" bindtap="submitOrder">提交订单 <text>→</text></button>
+  </view>
+</view>

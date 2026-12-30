@@ -1,0 +1,485 @@
+.order-page {
+  min-height: 100vh;
+  background: #f4f6f2;
+}
+
+.order-nav {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  left: 0;
+  border-bottom: 1rpx solid rgba(225, 230, 223, 0.8);
+  background: rgba(248, 249, 246, 0.97);
+}
+
+.order-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26rpx;
+}
+
+.nav-title {
+  color: #25332a;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.nav-back,
+.nav-back-placeholder {
+  display: flex;
+  width: 58rpx;
+  height: 58rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-back {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4rpx 14rpx rgba(36, 58, 43, 0.06);
+  color: #34483a;
+  font-size: 50rpx;
+  line-height: 1;
+}
+
+.order-content {
+  padding: 28rpx 26rpx 0;
+}
+
+.dining-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30rpx;
+  border-radius: 30rpx;
+  background: #234e3c;
+  box-shadow: 0 16rpx 35rpx rgba(32, 71, 52, 0.14);
+  color: #fff;
+}
+
+.dining-card::after {
+  position: absolute;
+  right: -65rpx;
+  bottom: -125rpx;
+  width: 280rpx;
+  height: 280rpx;
+  border: 42rpx solid rgba(255, 255, 255, 0.045);
+  border-radius: 50%;
+  content: '';
+}
+
+.dining-topline,
+.dining-meta,
+.card-heading,
+.price-row,
+.order-total-row,
+.success-row,
+.submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dining-type {
+  padding: 7rpx 16rpx;
+  border-radius: 10rpx;
+  background: #ed7746;
+  color: #fff;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.dining-status {
+  color: #c6d5ca;
+  font-size: 21rpx;
+}
+
+.dining-store {
+  margin-top: 26rpx;
+  font-size: 35rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.dining-address {
+  margin-top: 10rpx;
+  color: #becfc2;
+  font-size: 22rpx;
+}
+
+.dining-meta {
+  position: relative;
+  z-index: 1;
+  margin-top: 28rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.12);
+  color: #d4dfd6;
+  font-size: 21rpx;
+}
+
+.meta-icon {
+  margin-right: 8rpx;
+}
+
+.dining-number {
+  color: #f4c893;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.order-card {
+  margin-top: 24rpx;
+  padding: 28rpx;
+  border: 1rpx solid #e9ede7;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 26rpx rgba(36, 59, 43, 0.035);
+}
+
+.card-title {
+  color: #2c3a30;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.card-caption {
+  color: #969e97;
+  font-size: 21rpx;
+}
+
+.order-item {
+  display: flex;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #edf0eb;
+}
+
+.order-item-image {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 21rpx;
+  background: #eff1ed;
+  flex-shrink: 0;
+}
+
+.order-item-copy {
+  display: flex;
+  min-width: 0;
+  padding: 0 20rpx;
+  flex: 1;
+  flex-direction: column;
+}
+
+.order-item-name {
+  overflow: hidden;
+  color: #354239;
+  font-size: 26rpx;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-item-unit {
+  margin-top: 9rpx;
+  color: #a0a7a1;
+  font-size: 19rpx;
+}
+
+.order-item-price {
+  margin-top: auto;
+  color: #e36b3e;
+  font-size: 23rpx;
+}
+
+.order-item-right {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+}
+
+.order-item-quantity {
+  color: #818b83;
+  font-size: 23rpx;
+}
+
+.order-item-total {
+  margin-top: auto;
+  color: #354239;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.price-row {
+  margin-top: 25rpx;
+  color: #7c867e;
+  font-size: 23rpx;
+}
+
+.price-row text:last-child {
+  color: #4d5950;
+}
+
+.price-row .free-text {
+  color: #5a876b;
+}
+
+.order-total-row {
+  margin-top: 26rpx;
+  padding-top: 23rpx;
+  border-top: 1rpx dashed #dce2db;
+  color: #4c5950;
+  font-size: 24rpx;
+}
+
+.order-total-currency {
+  margin-right: 4rpx;
+  color: #e36b3e;
+  font-size: 24rpx;
+}
+
+.order-total {
+  color: #e36b3e;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.quick-remarks {
+  display: flex;
+  margin-top: 24rpx;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.quick-remark {
+  padding: 15rpx 22rpx;
+  border: 1rpx solid #e3e7e1;
+  border-radius: 18rpx;
+  background: #f7f8f5;
+  color: #7b857d;
+  font-size: 22rpx;
+}
+
+.quick-remark-active {
+  border-color: #8eac98;
+  background: #ebf2ec;
+  color: #39634b;
+}
+
+.remark-input {
+  width: 100%;
+  min-height: 130rpx;
+  margin-top: 24rpx;
+  padding: 22rpx;
+  border-radius: 18rpx;
+  background: #f6f7f4;
+  color: #455249;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.remark-placeholder {
+  color: #a4aba5;
+}
+
+.remark-count {
+  margin-top: 8rpx;
+  color: #adb3ae;
+  font-size: 19rpx;
+  text-align: right;
+}
+
+.order-notice {
+  margin-top: 24rpx;
+  color: #969f97;
+  font-size: 20rpx;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.order-notice text {
+  margin-right: 8rpx;
+  color: #668270;
+}
+
+.order-bottom-spacer {
+  height: 190rpx;
+}
+
+.submit-bar {
+  position: fixed;
+  z-index: 15;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 18rpx 26rpx calc(18rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #e6eae4;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 -10rpx 30rpx rgba(36, 54, 41, 0.05);
+}
+
+.submit-total-label {
+  color: #8a938b;
+  font-size: 20rpx;
+}
+
+.submit-total {
+  margin-top: 2rpx;
+  color: #e36b3e;
+  font-size: 41rpx;
+  font-weight: 700;
+}
+
+.submit-total text {
+  margin-right: 4rpx;
+  font-size: 24rpx;
+}
+
+.submit-button,
+.success-button {
+  padding: 28rpx 42rpx;
+  border-radius: 28rpx;
+  background: #ed7746;
+  box-shadow: 0 8rpx 20rpx rgba(237, 119, 70, 0.2);
+  color: #fff;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.submit-button text {
+  margin-left: 22rpx;
+}
+
+.success-page,
+.order-empty {
+  display: flex;
+  min-height: calc(100vh - 180rpx);
+  align-items: center;
+  padding: 70rpx 48rpx;
+  flex-direction: column;
+}
+
+.success-illustration {
+  position: relative;
+  display: flex;
+  width: 220rpx;
+  height: 220rpx;
+  align-items: center;
+  justify-content: center;
+  margin-top: 25rpx;
+}
+
+.success-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.success-ring-outer {
+  width: 220rpx;
+  height: 220rpx;
+  background: rgba(64, 120, 85, 0.06);
+}
+
+.success-ring-inner {
+  width: 166rpx;
+  height: 166rpx;
+  background: rgba(64, 120, 85, 0.1);
+}
+
+.success-check {
+  position: relative;
+  display: flex;
+  width: 112rpx;
+  height: 112rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2f694b;
+  box-shadow: 0 14rpx 35rpx rgba(40, 99, 67, 0.22);
+  color: #fff;
+  font-size: 65rpx;
+}
+
+.success-title {
+  margin-top: 24rpx;
+  color: #26372c;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.success-subtitle {
+  margin-top: 18rpx;
+  color: #879189;
+  font-size: 24rpx;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.success-card {
+  width: 100%;
+  margin-top: 42rpx;
+  padding: 12rpx 28rpx;
+  border: 1rpx solid #e7ebe5;
+  border-radius: 26rpx;
+  background: #fff;
+}
+
+.success-row {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eff1ed;
+  color: #8d968e;
+  font-size: 23rpx;
+}
+
+.success-row:last-child {
+  border-bottom: 0;
+}
+
+.success-row text:last-child {
+  color: #46544a;
+}
+
+.success-row .highlight {
+  color: #e36b3e !important;
+  font-weight: 600;
+}
+
+.success-button {
+  min-width: 340rpx;
+  margin-top: 42rpx;
+  background: #285b43;
+  box-shadow: 0 8rpx 20rpx rgba(40, 91, 67, 0.18);
+  text-align: center;
+}
+
+.success-tip {
+  margin-top: 26rpx;
+  color: #a0a8a1;
+  font-size: 20rpx;
+}
+
+.order-empty-icon {
+  display: flex;
+  width: 132rpx;
+  height: 132rpx;
+  align-items: center;
+  justify-content: center;
+  margin-top: 100rpx;
+  border-radius: 38rpx;
+  background: #e3ebe4;
+  color: #47715a;
+  font-size: 38rpx;
+}
+
+.order-empty-title {
+  margin-top: 32rpx;
+  color: #3c4b40;
+  font-size: 31rpx;
+  font-weight: 600;
+}
+
+.order-empty-description {
+  margin-top: 15rpx;
+  color: #929b94;
+  font-size: 23rpx;
+}

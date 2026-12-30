@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/menu/menu",
+    "pages/order/order"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#f6f7f4",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
