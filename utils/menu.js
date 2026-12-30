@@ -139,20 +139,20 @@ const dishes = [
   }
 ];
 
-function getVisibleDishes(activeCategory, keyword) {
+function getVisibleDishes(activeCategory, keyword, sourceDishes = dishes) {
   const normalizedKeyword = keyword.trim().toLowerCase();
 
   if (normalizedKeyword) {
-    return dishes.filter((dish) => (
+    return sourceDishes.filter((dish) => (
       `${dish.name} ${dish.description}`.toLowerCase().includes(normalizedKeyword)
     ));
   }
 
   if (activeCategory === 'recommended') {
-    return dishes.filter((dish) => dish.recommended);
+    return sourceDishes.filter((dish) => dish.recommended);
   }
 
-  return dishes.filter((dish) => dish.category === activeCategory);
+  return sourceDishes.filter((dish) => dish.category === activeCategory);
 }
 
 module.exports = {

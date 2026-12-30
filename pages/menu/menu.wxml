@@ -63,7 +63,20 @@
     </view>
   </view>
 
-  <view class="ordering-section">
+  <view wx:if="{{loading}}" class="menu-state">
+    <view class="state-icon">食</view>
+    <view class="state-title">正在加载今日菜单</view>
+    <view class="state-description">请保持网络畅通，美味马上就来</view>
+  </view>
+
+  <view wx:elif="{{loadError}}" class="menu-state">
+    <view class="state-icon state-error">!</view>
+    <view class="state-title">菜单加载失败</view>
+    <view class="state-description">无法连接点餐服务，请确认后端已启动</view>
+    <button class="state-button" bindtap="loadMenu">重新加载</button>
+  </view>
+
+  <view wx:else class="ordering-section">
     <scroll-view class="category-list" scroll-y enhanced show-scrollbar="{{false}}">
       <view
         wx:for="{{categories}}"

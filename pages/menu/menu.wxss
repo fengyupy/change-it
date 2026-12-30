@@ -302,6 +302,59 @@
   background: #fff;
 }
 
+.menu-state,
+.order-state {
+  display: flex;
+  min-height: 420rpx;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 40rpx;
+  flex-direction: column;
+  text-align: center;
+}
+
+.state-icon {
+  display: flex;
+  width: 104rpx;
+  height: 104rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 31rpx;
+  background: #e5ebe6;
+  color: #3d6a53;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.state-error {
+  background: #f7e4dc;
+  color: #cf572e;
+}
+
+.state-title {
+  margin-top: 26rpx;
+  color: #36433a;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.state-description {
+  margin-top: 14rpx;
+  color: #969f98;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.state-button {
+  margin-top: 28rpx;
+  padding: 20rpx 34rpx;
+  border-radius: 28rpx;
+  background: #285b43;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
 .category-list {
   width: 164rpx;
   height: 100%;

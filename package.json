@@ -4,6 +4,7 @@
   "private": true,
   "description": "食光餐厅原生微信小程序前端演示",
   "scripts": {
+    "server": "node server/index.js",
     "check": "node scripts/validate.js",
     "test": "node --test tests/*.test.js",
     "verify": "npm run check && npm test"

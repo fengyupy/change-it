@@ -1,5 +1,6 @@
-const { categories, dishes, getVisibleDishes } = require('../../utils/menu');
+const { getVisibleDishes } = require('../../utils/menu');
 const { addItem, removeItem, getQuantity, getCartSummary } = require('../../utils/cart');
+const { request } = require('../../utils/request');
 
 const CART_STORAGE_KEY = 'shiguang-cart';
 
@@ -7,12 +8,15 @@ Page({
   data: {
     statusBarHeight: 20,
     navigationBarHeight: 44,
-    categories,
+    categories: [],
+    dishes: [],
     activeCategory: 'recommended',
     sectionTitle: '店长推荐',
     searchKeyword: '',
     visibleDishes: [],
     listScrollTop: 0,
+    loading: true,
+    loadError: false,
     cart: [],
     cartCount: 0,
     totalPrice: '0.00',
@@ -23,13 +27,11 @@ Page({
 
   onLoad() {
     const app = getApp();
-    const cart = this.restoreCart();
-
     this.setData({
       statusBarHeight: app.globalData.statusBarHeight,
       navigationBarHeight: app.globalData.navigationBarHeight
     });
-    this.refreshView(cart);
+    this.loadMenu();
   },
 
   onShow() {
@@ -40,7 +42,30 @@ Page({
     }
   },
 
-  restoreCart() {
+  async loadMenu() {
+    this.setData({ loading: true, loadError: false });
+    try {
+      const menu = await request({ path: '/api/menu' });
+      const categories = Array.isArray(menu.categories) ? menu.categories : [];
+      const dishes = Array.isArray(menu.dishes) ? menu.dishes : [];
+      const cart = this.restoreCart(dishes);
+
+      this.setData({ categories, dishes });
+      this.refreshView(cart, { loading: false });
+    } catch (error) {
+      console.warn('Unable to load menu from API.', error);
+      this.setData({
+        loading: false,
+        loadError: true,
+        categories: [],
+        dishes: [],
+        visibleDishes: []
+      });
+      wx.showToast({ title: '菜单加载失败，请重试', icon: 'none' });
+    }
+  },
+
+  restoreCart(sourceDishes) {
     try {
       const storedCart = wx.getStorageSync(CART_STORAGE_KEY);
       if (!Array.isArray(storedCart)) {
@@ -51,7 +76,7 @@ Page({
         if (!storedItem || typeof storedItem !== 'object') {
           return cart;
         }
-        const dish = dishes.find((item) => item.id === storedItem.id);
+        const dish = sourceDishes.find((item) => item.id === storedItem.id);
         const quantity = Number(storedItem.quantity);
         if (dish && Number.isInteger(quantity) && quantity > 0) {
           cart.push({ ...dish, quantity });
@@ -69,7 +94,7 @@ Page({
     const searchKeyword = extraData.searchKeyword !== undefined
       ? extraData.searchKeyword
       : this.data.searchKeyword;
-    const visibleDishes = getVisibleDishes(activeCategory, searchKeyword).map((dish) => ({
+    const visibleDishes = getVisibleDishes(activeCategory, searchKeyword, this.data.dishes).map((dish) => ({
       ...dish,
       quantity: getQuantity(cart, dish.id)
     }));
@@ -99,7 +124,7 @@ Page({
 
   selectCategory(event) {
     const activeCategory = event.currentTarget.dataset.id;
-    const category = categories.find((item) => item.id === activeCategory);
+    const category = this.data.categories.find((item) => item.id === activeCategory);
     if (!category || activeCategory === this.data.activeCategory) {
       return;
     }
@@ -128,12 +153,12 @@ Page({
   },
 
   getActiveCategoryName() {
-    const category = categories.find((item) => item.id === this.data.activeCategory);
+    const category = this.data.categories.find((item) => item.id === this.data.activeCategory);
     return category ? category.name : '';
   },
 
   addDish(event) {
-    const dish = dishes.find((item) => item.id === event.currentTarget.dataset.id);
+    const dish = this.data.dishes.find((item) => item.id === event.currentTarget.dataset.id);
     if (!dish) {
       return;
     }
@@ -144,16 +169,24 @@ Page({
     this.refreshView(removeItem(this.data.cart, event.currentTarget.dataset.id));
   },
 
-  openDetail(event) {
-    const dish = dishes.find((item) => item.id === event.currentTarget.dataset.id);
-    if (!dish) {
+  async openDetail(event) {
+    const dishId = event.currentTarget.dataset.id;
+    if (!dishId) {
       return;
     }
 
-    this.setData({
-      detailVisible: true,
-      selectedDish: { ...dish, quantity: getQuantity(this.data.cart, dish.id) }
-    });
+    this.setData({ detailVisible: true, selectedDish: null });
+    try {
+      const dish = await request({ path: `/api/dishes/${encodeURIComponent(dishId)}` });
+      this.setData({
+        detailVisible: true,
+        selectedDish: { ...dish, quantity: getQuantity(this.data.cart, dish.id) }
+      });
+    } catch (error) {
+      console.warn('Unable to load dish detail from API.', error);
+      this.setData({ detailVisible: false, selectedDish: null });
+      wx.showToast({ title: '菜品详情加载失败', icon: 'none' });
+    }
   },
 
   closeDetail() {

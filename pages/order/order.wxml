@@ -11,7 +11,20 @@
   </view>
   <view style="height: {{statusBarHeight + navigationBarHeight}}px;"></view>
 
-  <view wx:if="{{submitted}}" class="success-page">
+  <view wx:if="{{loadingQuote}}" class="order-state">
+    <view class="state-icon">¥</view>
+    <view class="state-title">正在计算订单金额</view>
+    <view class="state-description">金额由点餐服务实时校验</view>
+  </view>
+
+  <view wx:elif="{{quoteError}}" class="order-state">
+    <view class="state-icon state-error">!</view>
+    <view class="state-title">金额计算失败</view>
+    <view class="state-description">{{quoteError}}</view>
+    <button class="state-button" bindtap="retryQuote">重新计算</button>
+  </view>
+
+  <view wx:elif="{{submitted}}" class="success-page">
     <view class="success-illustration">
       <view class="success-ring success-ring-outer"></view>
       <view class="success-ring success-ring-inner"></view>
@@ -108,11 +121,14 @@
     <view class="order-bottom-spacer"></view>
   </view>
 
-  <view wx:if="{{items.length && !submitted}}" class="submit-bar">
+  <view wx:if="{{items.length && !submitted && !loadingQuote && !quoteError}}" class="submit-bar">
     <view class="submit-total-copy">
       <view class="submit-total-label">共 {{count}} 件，合计</view>
       <view class="submit-total"><text>¥</text>{{totalPrice}}</view>
     </view>
-    <button class="submit-button" bindtap="submitOrder">提交订单 <text>→</text></button>
+    <view wx:if="{{submitError}}" class="submit-error">{{submitError}}</view>
+    <button class="submit-button" bindtap="submitOrder" disabled="{{submitting}}">
+      {{submitting ? '正在提交' : '提交订单'}} <text>→</text>
+    </button>
   </view>
 </view>
